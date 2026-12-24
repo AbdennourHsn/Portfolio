@@ -137,6 +137,14 @@
       background: linear-gradient(135deg, var(--accent), var(--accent2));
     }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .soon {
+      display: inline-block; vertical-align: middle; margin-left: 10px; padding: 3px 11px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; color: var(--accent); background: rgba(62, 198, 230, .12);
+      border: 1px solid rgba(62, 198, 230, .35);
+    }
+    .role { font-size: 14px; margin-top: 10px; color: var(--text); }
+    .role b { color: var(--accent); font-weight: 600; }
+    .info .btn { margin-top: 18px; }
     .chip {
       font-size: 12px; padding: 5px 11px; border-radius: 999px;
       border: 1px solid var(--line); color: var(--muted); background: rgba(255, 255, 255, .02);
@@ -261,6 +269,21 @@
     </div>
 
     <div class="projects">
+      <article class="project reveal">
+        <div class="media">
+          <video controls preload="none" playsinline poster="assets/v2/img/poster-axone.jpg">
+            <source src="assets/v2/videos/vr-axone.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="info">
+          <div class="tag" data-i="ax_tag">Current project &middot; Meta Quest</div>
+          <h3>Axone VR <span class="soon" data-i="ax_soon">Coming soon</span></h3>
+          <p data-i="ax_p">A VR neuro-training platform on Meta Quest. Patients take a visual assessment, then follow a personalized exercise program at home, while their therapist tracks progress from a web dashboard. Launching soon.</p>
+          <p class="role" data-i="ax_role"><b>My role:</b> VR developer for the whole product: Unity app, API and web platform.</p>
+          <div class="chips"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Meta Quest</span><span class="chip">REST API</span><span class="chip">Next.js</span></div>
+          <a class="btn btn-ghost" href="https://axone360.com/" target="_blank" rel="noopener" data-i="ax_link">Visit axone360.com</a>
+        </div>
+      </article>
       <article class="project reveal">
         <div class="media">
           <video controls preload="none" playsinline poster="assets/v2/img/poster-crane.jpg">
@@ -473,6 +496,9 @@
       badge: "Basé à <b>Tanger, Maroc</b> &middot; en télétravail",
       vr_eyebrow: "Projets phares", vr_title: "Projets VR",
       vr_intro: "Chaque projet est passé du cahier des charges à une version fonctionnelle sur le casque. Chaque vidéo dure moins d'une minute.",
+      ax_tag: "Projet en cours &middot; Meta Quest", ax_soon: "Bientôt disponible",
+      ax_p: "Une plateforme VR d'entraînement neuro-visuel sur Meta Quest. Le patient passe un bilan visuel, puis suit chez lui un programme d'exercices personnalisé, pendant que son thérapeute suit ses progrès sur un tableau de bord web. Lancement prochainement.",
+      ax_role: "<b>Mon rôle :</b> développeur VR sur tout le produit : application Unity, API et plateforme web.", ax_link: "Voir axone360.com",
       crane_tag: "Formation industrielle &middot; Meta Quest", crane_title: "Simulateur VR de portique à conteneurs",
       crane_p: "Un simulateur de formation pour les opérateurs de portiques à conteneurs, réalisé en collaboration avec Tanger Med.",
       crane_1: "Casque VR associé à de vrais joysticks de grue, comme dans la vraie cabine",
@@ -524,6 +550,9 @@
       badge: "Desde <b>Tánger, Marruecos</b> &middot; en remoto",
       vr_eyebrow: "Proyectos destacados", vr_title: "Proyectos VR",
       vr_intro: "Cada proyecto pasó de los requisitos a una versión funcional en el visor. Cada vídeo dura menos de un minuto.",
+      ax_tag: "Proyecto actual &middot; Meta Quest", ax_soon: "Próximamente",
+      ax_p: "Una plataforma VR de entrenamiento neurovisual en Meta Quest. El paciente hace una evaluación visual y luego sigue en casa un programa de ejercicios personalizado, mientras su terapeuta ve su progreso en un panel web. Lanzamiento próximamente.",
+      ax_role: "<b>Mi rol:</b> desarrollador VR de todo el producto: app de Unity, API y plataforma web.", ax_link: "Ver axone360.com",
       crane_tag: "Formación industrial &middot; Meta Quest", crane_title: "Simulador VR de grúa portacontenedores",
       crane_p: "Un simulador de formación para operadores de grúas portacontenedores, desarrollado en colaboración con Tanger Med.",
       crane_1: "Visor VR combinado con joysticks de grúa reales, como en la cabina real",
