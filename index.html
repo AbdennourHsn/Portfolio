@@ -1,647 +1,587 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
-  <meta content="IE=edge" http-equiv="X-UA-Compatible">
-  <meta content="width=device-width,initial-scale=1" name="viewport">
-  <meta content="description" name="description">
-  <meta name="google" content="notranslate" />
-  <meta content="Mashup templates have been developped by Orson.io team" name="author">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abdennour Hassoune | Unity VR/AR Developer</title>
+  <meta name="description" content="Abdennour Hassoune, Unity VR/AR developer from Tangier, Morocco. VR training simulators, a VR car showroom and mobile games for Meta Quest, iOS and Android.">
+  <meta property="og:title" content="Abdennour Hassoune | Unity VR/AR Developer">
+  <meta property="og:description" content="VR training simulators, a VR car showroom and mobile games for Meta Quest, iOS and Android.">
+  <meta property="og:image" content="assets/v2/img/poster-crane.jpg">
+  <link rel="icon" href="assets/images/vr-glasses.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0e16;
+      --bg2: #0f1522;
+      --card: #131a29;
+      --line: #222c40;
+      --text: #e8edf5;
+      --muted: #9aa6ba;
+      --accent: #3ec6e6;
+      --accent2: #7c6cf2;
+      --radius: 16px;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img, video { display: block; max-width: 100%; }
+    .wrap { width: min(var(--max), 100% - 40px); margin-inline: auto; }
 
-  <!-- Disable tap highlight on IE -->
-  <meta name="msapplication-tap-highlight" content="no">
-  
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-icon-180x180.png">
-  <link href="./assets/favicon.ico" rel="icon">
+    /* nav */
+    nav {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(10, 14, 22, .78);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color .2s;
+    }
+    nav.scrolled { border-bottom-color: var(--line); }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-weight: 700; letter-spacing: .5px; }
+    .logo span { color: var(--accent); }
+    .menu { display: flex; gap: 28px; align-items: center; font-size: 14px; color: var(--muted); }
+    .menu a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 20px; border-radius: 999px; font-size: 14px; font-weight: 600;
+      transition: transform .15s, background .2s, border-color .2s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #04121a; }
+    .btn-primary:hover { background: #63d4ee; }
+    .btn-ghost { border: 1px solid var(--line); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--accent); }
+    .menu .btn { padding: 8px 16px; color: #04121a; }
+    .lang { display: flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+    .lang button {
+      font: 600 12px/1 "Poppins", system-ui, sans-serif; color: var(--muted); background: none; border: 0;
+      padding: 7px 10px; border-radius: 999px; cursor: pointer; min-width: 36px;
+    }
+    .lang button:hover { color: var(--text); }
+    .lang button[aria-pressed="true"] { background: var(--card); color: var(--accent); }
+    .lang button:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  <title>Abdennour Hassoune Portfolio !</title>  
-  <link rel="shortcut icon" type="image/x-icon" href="./assets/images/Screenshot 2024-02-10 at 13.55.39.png" />
-<link href="./main.d8e0d294.css" rel="stylesheet">
+    /* hero */
+    .hero { position: relative; padding: 96px 0 80px; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: -30% -10% auto auto; width: 720px; height: 720px;
+      background: radial-gradient(circle, rgba(62, 198, 230, .16), transparent 62%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: auto auto -40% -15%; width: 620px; height: 620px;
+      background: radial-gradient(circle, rgba(124, 108, 242, .12), transparent 62%);
+      pointer-events: none;
+    }
+    .hero .wrap { position: relative; display: grid; grid-template-columns: 1.35fr .9fr; gap: 56px; align-items: center; }
+    .eyebrow {
+      font-size: 13px; font-weight: 600; letter-spacing: 2.4px; text-transform: uppercase; color: var(--accent);
+    }
+    h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.08; font-weight: 700; margin: 14px 0 18px; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 560px; }
+    .lead strong { color: var(--text); font-weight: 500; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 34px; margin-top: 44px; }
+    .stat b { display: block; font-size: 24px; font-weight: 700; white-space: nowrap; }
+    .stat span { display: block; max-width: 170px; }
+    .stat span { font-size: 13px; color: var(--muted); }
+    .portrait {
+      position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 5;
+      border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+    }
+    .portrait img { width: 100%; height: 100%; object-fit: cover; }
+    .portrait .badge {
+      position: absolute; left: 16px; bottom: 16px; right: 16px;
+      background: rgba(10, 14, 22, .78); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 13px;
+    }
+    .badge b { color: var(--accent); font-weight: 600; }
 
-<style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 20px;
-            background-color: #f5f5f5;
-        }
-        
-        .card {
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            margin-bottom: 30px;
-            overflow: hidden;
-        }
-        
-        .card-block {
-            padding: 30px;
-        }
-        
-        .animation {
-            transition: transform 0.3s ease;
-        }
-        
-        .animation:hover {
-            transform: translateY(-5px);
-        }
-        
-        h1 {
-            color: #333;
-            margin-bottom: 20px;
-            font-size: 2.5em;
-        }
-        
-        h2 {
-            color: #444;
-            margin-bottom: 15px;
-            font-size: 1.8em;
-        }
-        
-        h5 {
-            color: #666;
-            margin-bottom: 20px;
-            font-weight: normal;
-            line-height: 1.5;
-        }
-        
-        h6 {
-            color: #777;
-            margin-bottom: 10px;
-            font-size: 1em;
-        }
-        
-        p {
-            color: #555;
-            line-height: 1.6;
-            margin-bottom: 20px;
-        }
-        
-        a {
-            color: #007bff;
-            text-decoration: none;
-        }
-        
-        a:hover {
-            text-decoration: underline;
-        }
-        
-        hr {
-            border: none;
-            height: 1px;
-            background-color: #eee;
-            margin: 30px 0;
-        }
-        
-        .d-flex {
-            display: flex;
-        }
-        
-        .justify-content-center {
-            justify-content: center;
-        }
-        
-        .row {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-        
-        .centered-content {
-            display: flex;
-            justify-content: center;
-            margin: 20px 0;
-        }
-        
-        iframe {
-            border: none;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-        }
-        
-        video {
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-        }
-        
-        @media (max-width: 768px) {
-            .card-block {
-                padding: 20px;
-            }
-            
-            iframe {
-                width: 100% !important;
-                height: 250px !important;
-            }
-            
-            video {
-                width: 100% !important;
-            }
-            
-            h1 {
-                text-align: center !important;
-                padding-left: 0 !important;
-                font-size: 2em;
-            }
-        }
-    </style>
+    /* sections */
+    section { padding: 88px 0; }
+    section.alt { background: var(--bg2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
+    h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; font-weight: 700; margin-top: 8px; }
+    .head p { color: var(--muted); max-width: 460px; font-size: 15px; }
 
+    /* VR projects */
+    .project {
+      display: grid; grid-template-columns: 1.45fr 1fr; gap: 36px; align-items: center;
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 20px; margin-bottom: 28px;
+    }
+    .project:nth-child(even) { grid-template-columns: 1fr 1.45fr; }
+    .project:nth-child(even) .media { order: 2; }
+    .media { border-radius: 12px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; }
+    .media video { width: 100%; height: 100%; object-fit: cover; }
+    .info { padding: 8px 10px 8px 0; }
+    .project:nth-child(even) .info { padding: 8px 0 8px 10px; }
+    .tag { font-size: 12px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent); }
+    .info h3 { font-size: 24px; line-height: 1.25; margin: 8px 0 12px; }
+    .info p { color: var(--muted); font-size: 15px; }
+    .info ul { list-style: none; margin: 16px 0 18px; display: grid; gap: 8px; }
+    .info li { font-size: 14px; padding-left: 22px; position: relative; }
+    .info li::before {
+      content: ""; position: absolute; left: 0; top: 8px; width: 10px; height: 10px; border-radius: 3px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      font-size: 12px; padding: 5px 11px; border-radius: 999px;
+      border: 1px solid var(--line); color: var(--muted); background: rgba(255, 255, 255, .02);
+    }
+
+    /* more VR */
+    .mini { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center;
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+
+    /* mobile games */
+    .featured {
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; align-items: center;
+      background: linear-gradient(135deg, rgba(62, 198, 230, .10), rgba(124, 108, 242, .08));
+      border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin-bottom: 28px;
+    }
+    .featured img { border-radius: 12px; width: 100%; }
+    .featured h3 { font-size: 26px; margin: 8px 0 10px; }
+    .featured p { color: var(--muted); font-size: 15px; }
+    .big { font-size: 40px; font-weight: 700; color: var(--text); line-height: 1; margin: 18px 0 4px; }
+    .games { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+    .game { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; text-align: center; }
+    .game img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
+    .game b { display: block; font-size: 13px; font-weight: 600; margin-top: 10px; line-height: 1.35; }
+    .game span { font-size: 12px; color: var(--muted); }
+
+    /* experience */
+    .grid2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; }
+    .timeline { border-left: 2px solid var(--line); padding-left: 26px; display: grid; gap: 26px; }
+    .job { position: relative; }
+    .job::before {
+      content: ""; position: absolute; left: -33px; top: 7px; width: 12px; height: 12px; border-radius: 50%;
+      background: var(--bg2); border: 2px solid var(--accent);
+    }
+    .job .when { font-size: 13px; color: var(--accent); font-weight: 500; }
+    .job h4 { font-size: 17px; margin: 2px 0 2px; }
+    .job .where { font-size: 13px; color: var(--muted); }
+    .job p { font-size: 14px; color: var(--muted); margin-top: 6px; }
+    .box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; margin-bottom: 20px; }
+    .box h4 { font-size: 15px; margin-bottom: 12px; }
+    .box .chips { gap: 7px; }
+    .edu { display: grid; gap: 12px; font-size: 14px; }
+    .edu span { display: block; color: var(--muted); font-size: 13px; }
+
+    /* contact */
+    .contact { text-align: center; }
+    .contact h2 { max-width: 760px; margin: 10px auto 14px; }
+    .contact p { color: var(--muted); max-width: 560px; margin: 0 auto; }
+    .contact .cta { justify-content: center; }
+    footer { padding: 28px 0 40px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    footer a:hover { color: var(--text); }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+    @media (max-width: 900px) {
+      .menu a:not(.btn) { display: none; }
+      .hero { padding: 56px 0 56px; }
+      .hero .wrap, .project, .project:nth-child(even), .mini, .featured, .grid2 { grid-template-columns: 1fr; }
+      .project:nth-child(even) .media { order: 0; }
+      .info, .project:nth-child(even) .info { padding: 4px 4px 8px; }
+      .portrait { max-width: 360px; }
+      .games { grid-template-columns: repeat(3, 1fr); }
+      .stats { grid-template-columns: 1fr 1fr; gap: 22px; }
+      section { padding: 64px 0; }
+    }
+  </style>
 </head>
-<link href="./style.css" rel="stylesheet"></head>
+<body>
 
-<body class="">
-
-  
-<!-- Add your content of header -->
-<div class="background-color-layer" style="background-image: url('https://images.unsplash.com/photo-1580234811497-9df7fd2f357e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=867&q=80') "
-></div>
-<main class="content-wrapper">
-  <header class="white-text-container section-container">
-    <div class="text-center">
-      <h1 class="test">I am Abdennour</h1>
-      <p>Software Engineer && Unity developer</p>
-      <p>
-        <a target="_blank"  class="fa-icon fa-icon-2x" href="https://www.linkedin.com/in/abdennour-hassoune-14996a208" title="">
-          <i class="fa fa-linkedin"></i>
-        </a>
-        <a target="_blank"  class="fa-icon fa-icon-2x" href="https://github.com/AbdennourHsn" title="">
-          <i class="fa fa-github"></i>
-        </a>
-        <a target="_blank"  class="fa-icon fa-icon-2x" href="https://twitter.com/AbdennourMc" title="">
-          <i class="fa fa-twitter"></i>
-        </a>
-        <a target="_blank"  class="fa-icon fa-icon-2x" href="https://www.facebook.com/abdnour.hassoun/" title="">
-          <i class="fa fa-facebook"></i>
-        </a>
-
-      </p>
-
-
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">Abdennour<span>.</span></a>
+    <div class="menu">
+      <a href="#vr" data-i="nav_vr">VR projects</a>
+      <a href="#games" data-i="nav_games">Mobile games</a>
+      <a href="#experience" data-i="nav_exp">Experience</a>
+      <a href="#contact" data-i="nav_contact">Contact</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+      <a class="btn btn-primary" href="assets/v2/CV_Abdennour_Hassoune.pdf" target="_blank" rel="noopener">CV</a>
     </div>
-  </header>
+  </div>
+</nav>
 
-
-
-<!-- Add your site or app content here -->
- 
- <div class="container">
-   <div class="row">
-     <div class="col-xs-12">
-
-        <div class="card">
-          <div class="card-block">
-            <h2>About me</h2>
-            <div class="row">
-              <div class="col-md-4">
-                <p><img src="./assets/images/Photo.png" class="img-responsive" alt=""></p>
-                <button class="btn" style="width:100%;  background-color: rgb(64, 0, 128);   color: white;                " type="submit" onclick="window.open('assets/images/CV_de_HASSOUNE_ABDENNOUR.pdf')"><i class="fa fa-download" style=" padding-left: 8px;"></i>Download my CV</button>
-              </div>
-              <div class="col-md-8">
-
-              <p>Hi! I'm Abdennour, a Games and Virtual Reality developer from Morocco, specializing in creating immersive experiences for users. My goal is to bring virtual reality to the masses by developing engaging, interactive content that can be enjoyed by all. Every day, I use the latest technologies, such as Unity and Unreal Engine, to create 3D worlds, interactive objects, and user interfaces that make virtual reality accessible to everyone. I am constantly pushing the boundaries of what’s possible with virtual reality, and I love to explore the potential of the technology.</p>
-              <p>I am always looking for new challenges and opportunities to work on innovative virtual reality projects. My skill set includes 3D modeling, animation, programming, and game design. I am driven to make virtual reality more accessible and enjoyable for all.</p>
-
-              </div>
-            </div>
-            
-            <hr>
-          </div>
-        </div>
-
-
-<!-- 
-        <div class="card animation">
-          <div class="card-block">
-            <h2>Work</h2>
-            <div class="work-experience">
-              <small class="date">2020-2022</small>
-              <h3 class="h5 date-title">Unity developer</h3>
-              
-
-              <p><strong>Activities :</strong> -Creation of Video Games - Creation of AR/VR simulations , Participation in all companies with a similar and related object.</p>
-            </div>
-          </div>
-        </div>
-         -->
-
-        <!-- <div class="card animation">
-          <div class="card-block">
-            <h2>Education</h2>
-            <div class="row">
-              <div class="col-md-4">
-                <div class="education-experience">
-                  <small class="date">2022</small>
-                  <h3 class="h5 date-title">Master's degree in Computer and Mobile Systems</h3>
-                  <p>Sciences and technologies Faculty Tangier</p>
-                </div>
-              </div>
-              <div class="col-md-4">
-                <div class="education-experience">
-                  <small class="date">2020</small>
-                  <h3 class="h5 date-title">Bachelor of Computer Engineering</h3> <br>
-                  <p>Sciences and technologies Faculty Tangier</p>
-                </div>
-              </div>
-              <div class="col-md-4">
-                <div class="education-experience">
-                  <small class="date">2019</small>
-                  <h3 class="h5 date-title">Diploma of University Studies in Sciences and Techniquese</h3>
-                  <p>Sciences and technologies Faculty Tangier</p>
-                </div>
-                
-              </div>
-
-
-            </div>
-          </div>
-        </div> -->
-        <div class="card animation">
-          <div class="card-block">
-            <h2>Skills :</h2>
-            <div class="container">
-              <div class="row">
-                <div class="Dock">
-                  <div data-name="Unity" class="Icon material-icons">
-                    <img  width="100" height="100" src="./assets/images/pngegg.png" class="img-responsive" alt="">
-                  </div>
-                  <div data-name=".NET" class="Icon material-icons">
-                    <img width="100" height="100" src="./assets/images/Microsoft_.NET_logo.svg.png" class="img-responsive" alt="">
-                  </div>
-                  <div data-name="C#" class="Icon material-icons">
-                    <img  width="100" height="100" src="./assets/images/pngegg (1).png" class="img-responsive" alt="">
-                  </div>
-                  <div data-name="Angular" class="Icon material-icons">                
-                    <img width="130" height="130" src="./assets/images/Angular_full_color_logo.svg.png" class="img-responsive" alt="">              
-                  </div>
-                  <div data-name="Blender" class="Icon material-icons">
-                    <img  width="100" height="100" src="./assets/images/pngegg (3).png" class="img-responsive" alt="">
-                  </div>
-                  <div data-name="SQL" class="Icon material-icons">
-                    <img  width="100" height="100" src="./assets/images/pngegg (4).png" class="img-responsive" alt="">
-                  </div>
-                  <div data-name="Python" class="Icon material-icons">
-                    <img  width="100" height="100" src="./assets/images/pngegg (7).png" class="img-responsive" alt="">
-                  </div>
-                  <div data-name="Git" class="Icon material-icons">
-                    <img  width="100" height="100" src="./assets/images/Git-Icon-1788C.png" class="img-responsive" alt="">
-                  </div>
-                  <div data-name="Illustrator" class="Icon material-icons">
-                    <img  width="100" height="100" src="./assets/images/Adobe_Illustrator-Logo.wine.png" class="img-responsive" alt="">
-                  </div>
-                  <div data-name="Photoshop" class="Icon material-icons">
-                    <img  width="100" height="100" src="./assets/images/pngegg (5).png" class="img-responsive" alt="">
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-<!-- 
-        <div class="card animation">
-          <div class="card-block">
-            <h2>Language</h2>
-            <div class="row">
-              <div class="col-md-4">
-                <div class="language-experience">
-                  <h3 class="h5">English  <small>Fluent</small></h3>
-                </div>
-              </div>
-              <div class="col-md-4">
-                <div class="language-experience">
-                  <h3 class="h5">French  <small>Fluent</small></h3>
-                </div>
-              </div>
-              <div class="col-md-4">
-                <div class="language-experience">
-                  <h3 class="h5">Arabic  <small>Native</small></h3>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div> -->
-
-
-
-
-
-
-
-
-
-        <div class="card animation">
-        <div class="card-block">
-            <div class="row">
-                <div style="padding-left: 43%;  margin: auto; display: block;" class="">
-                    
-                </div>
-                <div style="  margin: auto; display: block;" class="">
-                    <h1 style="padding-left: 36%;margin-top:30px">VR Projects</h1>
-                    <div class="d-flex justify-content-center">
-                        <iframe src="https://drive.google.com/file/d/1CGCdg7687r0hnQgbs8o_itm5qGSYopER/preview" width="860" height="440" allow="autoplay"></iframe>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-    <div class="card animation">
-        <div class="card-block">
-            <h2>Auto-VR:</h2>
-            <h5>Cars Showroom! immersive experience in the automotive industry. Using virtual reality technology to allow customers to virtually explore cars in a virtual showroom.</h5>
-            <hr>
-            <div class="d-flex justify-content-center">
-                <iframe src="https://drive.google.com/file/d/146H2JEd0iNiRwDcLTy6lLXRep_N9-ZGT/preview" width="860" height="440" allow="autoplay"></iframe>
-            </div>
-            <hr>
-            <div class="d-flex justify-content-center">
-                <iframe src="https://drive.google.com/file/d/11Ag0_P8XVXOoiasmp-b22MwY2pjQo10C/preview" width="860" height="440" allow="autoplay"></iframe>
-            </div>
-            <hr>
-        </div>
-    </div>
-    
-    <div class="card animation">
-        <div class="card-block">
-            <h2>Container ship simulator VR:</h2>
-            <h5>Training simulator for driving port container cranes in VR (Oculus), collaboration with Tanger-med.</h5>
-            <div class="d-flex justify-content-center">
-                <iframe src="https://drive.google.com/file/d/1UPC5FUn4gzHkqknIQjdStyEoLhANpGec/preview" width="860" height="440" allow="autoplay"></iframe>
-            </div>
-            <br>
-            <div class="d-flex justify-content-center">
-                <iframe src="https://drive.google.com/file/d/12aKoIQtwZBqDgNX5GhM6kfyB98d2K3ND/preview" width="860" height="440" allow="autoplay"></iframe>
-            </div>
-        </div>
-    </div>
-
-    <div class="card animation">
-        <div class="card-block">
-            <h2>Vr Polyhistory:</h2>
-            <h5>VR Game Oculus quest 2.</h5>
-            <h6>Participation in game jam competition 2021-11 hosted by Global Game Jam. CULTURAL HERITAGE</h6>
-            <p>-Travel through time, solve puzzles and help the people to know more about the forgotten cities and traditions (VR Game). <a target="_blank" href="">See more .</a></p>
-            <div class="centered-content">
-                <video width="600" controls>
-                    <source src="./assets/images/Vr Polyhistory.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
-            </div>
-        </div>
-    </div>
-
-    <div class="card animation">
-        <div class="card-block">
-            <h2>FCDS consulting:</h2>
-            <h5>.</h5>
-            <div class="centered-content">
-                <video width="500" controls>
-                    <source src="./assets/images/Mon Drive - Google Drive.MP4" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
-            </div>
-        </div>
-    </div>
-
-    <div class="card animation">
-        <div class="card-block">
-            <div class="row">
-                <div style="padding-left: 36%; margin: auto; display: block;" class="">
-                    <img src="./assets/images/imagesv.png" width="250" height="120" alt="">
-                </div>
-                <div style="margin: auto; display: block;" class="">
-                    <h1 style="padding-left: 33%; margin-top:30px">Mobile Games</h1>
-                </div>
-            </div>
-        </div>
-
-        <div class="card animation">
-          <div class="card-block">
-            <h2>Mobile Games I Work on :</h2>
-            <div class="row">
-              <div class="col-md-4">
-                <img src="./assets/images/180x180.jpg" class="img-responsive" alt="">
-                <h3 class="h5">Money Bank 3D</h3>
-                <p>2021</p>
-              </div>
-              <div class="col-md-4">
-                <img src="./assets/images/melodyThesc.jpg" class="img-responsive" alt="">
-                <h3 class="h5">Melody The Scratcher !</h3>
-                <p>October 2022</p>
-              </div>
-              <div class="col-md-4">
-                <img src="./assets/images/img-04.jpg" class="img-responsive" alt="">
-                <h3 class="h5">Nico The Scary Ghost</h3>
-                <p>August 2022</p>
-              </div>
-              <div class="col-md-4">
-                <img src="./assets/images/img-06.jpg" class="img-responsive" alt="">
-                <h3 class="h5">Scratcher Melody DJ</h3>
-                <p>October 2022</p>
-              </div>
-              <div class="col-md-4">
-                <img src="./assets/images/img-05.jpg" class="img-responsive" alt="">
-                <h3 class="h5">Strange Nights At Grek's Hotel</h3>
-                <p>August 2022</p>
-              </div>
-              <div class="col-md-4">
-                <img src="./assets/images/img-08.jpg" class="img-responsive" alt="">
-                <h3 class="h5">Brookhaven Survivor                </h3>
-                <p>June 2022</p>
-              </div>
-              <div class="col-md-4">
-                <img src="./assets/images/img-02.jpg" class="img-responsive" alt="">
-                <h3 class="h5">Run To Adopt Me</h3>
-                <p>February 2022</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card animation">
-          <div class="card-block">
-            <h2>Money Bank 3D :</h2>
-            <div class="row">
-              <div class="col-md-4">
-                <img src="./assets/images/Picture1.jpg" class="img-responsive" alt="" style=" box-shadow: 10px 10px 5px #ccc;  border: 1px solid black;">
-                <h3 class="h5">Money Bank 3D</h3>
-              </div>
-              <div class="col-md-4">
-                <img src="./assets/images/Picture2.jpg" class="img-responsive" alt="" style=" box-shadow: 10px 10px 5px #ccc;  border: 1px solid black;">
-                <h3 class="h5">Money Bank 3D</h3>
-
-              </div>
-              <div class="col-md-4">
-                <img src="./assets/images/Picture3.jpg" class="img-responsive" alt="" style=" box-shadow: 10px 10px 5px #ccc;  border: 1px solid black;">
-                <h3 class="h5">Money Bank 3D</h3>
-              </div>
-
-            </div>
-          </div>
-        </div>
-
-        
-
-        <div class="card animation">
-          <div class="card-block">
-            <h2>Melody The Scratcher ! :</h2>
-            <div id="carousel-example-generic" class="carousel slide" data-ride="carousel">
-            
-
-            <!-- Wrapper for slides -->
-            <div class="carousel-inner" role="listbox">
-              <div class="item active">
-                <img src="./assets/images/2022_12_08_22_20_IMG_0612.PNG" style=" box-shadow: 10px 10px 5px #ccc;  border: 3px solid black;" class="img-responsive" alt="...">
-                <div class="carousel-caption">
-                  <h3 class="h5">Home scene</h3>
-                  <p></p>
-                </div>
-              </div>
-              <div class="item">
-                <img src="./assets/images/2022_12_08_22_20_IMG_0613.PNG" class="img-responsive" alt="..." style=" box-shadow: 10px 10px 5px #ccc;  border: 3px solid black;">
-                <div class="carousel-caption">
-                  <h3 class="h5">Story scene</h3>
-                  <p></p>
-                </div>
-              </div>
-
-              <div class="item">
-                <img src="./assets/images/2022_12_08_22_33_IMG_0614.PNG" class="img-responsive" alt="..." style=" box-shadow: 10px 10px 5px #ccc;  border: 3px solid black;"s>
-                <div class="carousel-caption">
-                  <h3 class="h5">Gameplay scene</h3>
-                  <p></p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Indicators -->
-            <ol class="carousel-indicators">
-              <li data-target="#carousel-example-generic" data-slide-to="0" class="active"></li>
-              <li data-target="#carousel-example-generic" data-slide-to="1"></li>
-              <li data-target="#carousel-example-generic" data-slide-to="2"></li>
-            </ol>
-
-          </div>
-          </div>
-        </div>
-
-
-        <div class="card animation">
-          <div class="card-block">
-            <h2>Nico The Scary Ghost :</h2>
-            <div id="carousel-example-generic2" class="carousel slide" data-ride="carousel">
-            
-
-            <!-- Wrapper for slides -->
-            <div class="carousel-inner" role="listbox">
-              <div class="item active">
-                <img src="./assets/images/2022_12_08_22_54_IMG_0616.PNG" style=" box-shadow: 10px 10px 5px #ccc;  border: 3px solid black;" class="img-responsive" alt="...">
-                <div class="carousel-caption">
-                  <h3 class="h5">Home scene</h3>
-                  <p></p>
-                </div>
-              </div>
-              <div class="item">
-                <img src="./assets/images/2022_12_08_22_55_IMG_0618.PNG" class="img-responsive" alt="..." style=" box-shadow: 10px 10px 5px #ccc;  border: 3px solid black;">
-                <div class="carousel-caption">
-                  <h3 class="h5">Story scene</h3>
-                  <p></p>
-                </div>
-              </div>
-
-              <div class="item">
-                <img src="./assets/images/2022_12_08_22_58_IMG_0620.PNG" class="img-responsive" alt="..." style=" box-shadow: 10px 10px 5px #ccc;  border: 3px solid black;"s>
-                <div class="carousel-caption">
-                  <h3 class="h5">Gameplay scene</h3>
-                  <p></p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Indicators -->
-            <ol class="carousel-indicators">
-              <li data-target="#carousel-example-generic2" data-slide-to="0" class="active"></li>
-              <li data-target="#carousel-example-generic2" data-slide-to="1"></li>
-              <li data-target="#carousel-example-generic2" data-slide-to="2"></li>
-            </ol>
-
-          </div>
-          </div>
-        </div>
-
-
-
-
-        <div class="card animation">
-          <div class="card-block">
-            <h2>Social Network</h2>
-            <div class="row">
-              <div class="col-md-3">
-                <p class="social-buttons"><a target="_blank"   href="https://twitter.com/" title=""><span class="social-round-icon fa-icon"><i class="fa fa-twitter"></i></span>AbdennourMc</a></p>
-              </div>
-              <div class="col-md-3">
-                <p class="social-buttons"><a target="_blank"  href="https://www.linkedin.com/" title=""><span class="social-round-icon fa-icon"><i class="fa fa-linkedin"></i></span>Abdennour Hassoune</a></p>
-              </div>
-              <div class="col-md-3">
-                <p class="social-buttons"><a target="_blank"  href="https://www.facebook.com/abdnour.hassoun/" title=""><span class="social-round-icon fa-icon"><i class="fa fa-facebook"></i></span>Abdennour</a></p>
-              </div>
-            </div>
-          </div>
-        </div>
-       
-     </div>
-   </div>
- </div>
-
-</main>
-<footer class="footer-container white-text-container text-center">
-  <div class="container">
-    <div class="row">
-      <div class="col-xs-12">
-        <p>
-          <a target="_blank"  class="fa-icon fa-icon-2x" href="https://www.linkedin.com/in/abdennour-hassoune-14996a208" title="">
-            <i class="fa fa-linkedin"></i>
-          </a>
-          <a target="_blank"  class="fa-icon fa-icon-2x" href="https://github.com/AbdennourHsn" title="">
-            <i class="fa fa-github"></i>
-          </a>
-          <a target="_blank"  class="fa-icon fa-icon-2x" href="https://twitter.com/AbdennourMc" title="">
-            <i class="fa fa-twitter"></i>
-          </a>
-          <a target="_blank"  class="fa-icon fa-icon-2x" href="https://www.facebook.com/abdnour.hassoun/" title="">
-            <i class="fa fa-facebook"></i>
-          </a>
-        </p>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" data-i="hero_eyebrow">Unity &middot; VR / AR developer</div>
+      <h1>Abdennour Hassoune</h1>
+      <p class="lead" data-i="hero_lead">An artist first, then a developer. I build <strong>VR training simulators</strong> and
+        <strong>interactive 3D experiences</strong> for Meta Quest, iOS and Android.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#vr" data-i="cta_watch">Watch the VR projects</a>
+        <a class="btn btn-ghost" href="assets/v2/CV_Abdennour_Hassoune.pdf" target="_blank" rel="noopener" data-i="cta_cv">Download CV</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>10M+</b><span data-i="stat1">Google Play downloads, Money Bank 3D</span></div>
+        <div class="stat"><b>Meta Quest</b><span data-i="stat2">VR training and showroom apps</span></div>
+        <div class="stat"><b>EN &middot; FR &middot; ES</b><span data-i="stat3">plus Arabic, native</span></div>
       </div>
     </div>
+    <div class="portrait reveal">
+      <img src="assets/v2/img/abdennour.jpg" alt="Abdennour Hassoune">
+      <div class="badge" data-i="badge">Based in <b>Tangier, Morocco</b> &middot; working remotely</div>
+    </div>
+  </div>
+</header>
+
+<section id="vr">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="eyebrow" data-i="vr_eyebrow">Featured work</div>
+        <h2 data-i="vr_title">VR projects</h2>
+      </div>
+      <p data-i="vr_intro">Each project went from requirements to a working build on the headset. The three featured videos run under a minute each.</p>
+    </div>
+
+    <div class="projects">
+      <article class="project reveal">
+        <div class="media">
+          <video controls preload="none" playsinline poster="assets/v2/img/poster-crane.jpg">
+            <source src="assets/v2/videos/vr-port-crane-simulator.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="info">
+          <div data-i="crane_tag" class="tag">Industrial training &middot; Meta Quest</div>
+          <h3 data-i="crane_title">VR Ship-to-Shore Crane Simulator</h3>
+          <p data-i="crane_p">A training simulator for port container-crane operators, built in collaboration with Tanger Med.</p>
+          <ul>
+            <li data-i="crane_1">VR headset combined with real crane joysticks, like the real cabin</li>
+            <li data-i="crane_2">Full-scale crane, ship and port terminal</li>
+            <li data-i="crane_3">Lift, align and load containers, with real-time feedback on every move</li>
+          </ul>
+          <div class="chips"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Meta Quest</span><span class="chip" data-i="chip_joy">Joystick hardware</span><span class="chip">Blender</span></div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="media">
+          <video controls preload="none" playsinline poster="assets/v2/img/poster-safety.jpg">
+            <source src="assets/v2/videos/vr-industrial-safety-training.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="info">
+          <div data-i="safe_tag" class="tag">Safety training &middot; Meta Quest</div>
+          <h3 data-i="safe_title">VR Industrial Safety Training</h3>
+          <p data-i="safe_p">Fire-response and personal protective equipment (PPE) scenarios in a realistic industrial warehouse.</p>
+          <ul>
+            <li data-i="safe_1">Find the source of a fire and put it out, with live feedback</li>
+            <li data-i="safe_2">Learn what each piece of equipment protects, with natural hand interactions</li>
+            <li data-i="safe_3">Equip the worker before the job starts; instant feedback on completion</li>
+          </ul>
+          <div class="chips"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Meta Quest</span><span class="chip" data-i="chip_hands">Hand interactions</span></div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="media">
+          <video controls preload="none" playsinline poster="assets/v2/img/poster-showroom.jpg">
+            <source src="assets/v2/videos/vr-car-showroom.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="info">
+          <div data-i="car_tag" class="tag">Automotive &middot; Capgemini Engineering</div>
+          <h3 data-i="car_title">VR Car Showroom &amp; Configurator</h3>
+          <p data-i="car_p">A photorealistic showroom where customers explore cars in VR and configure them in real time.</p>
+          <ul>
+            <li data-i="car_1">Walk around freely, open the doors and inspect the interior</li>
+            <li data-i="car_2">Change the paint colour and swap wheels on the fly</li>
+            <li data-i="car_3">Step into the driver's seat for a drive in a full city environment</li>
+          </ul>
+          <div class="chips"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Meta Quest</span><span class="chip">Blender</span></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="mini reveal">
+      <div class="media">
+        <video controls preload="none" playsinline poster="assets/v2/img/poster-polyhistory.jpg">
+          <source src="assets/images/Vr%20Polyhistory.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="info">
+        <div data-i="poly_tag" class="tag">Game jam &middot; Oculus Quest 2</div>
+        <h3>VR Polyhistory</h3>
+        <p data-i="poly_p">A VR game made for Global Game Jam 2021 on the theme of cultural heritage: travel through time and solve
+          puzzles to rediscover forgotten cities and traditions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="games">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div data-i="games_eyebrow" class="eyebrow">Mobile</div>
+        <h2 data-i="games_title">Mobile games I worked on</h2>
+      </div>
+      <p data-i="games_p">Casual and hyper-casual games built in Unity for iOS and Android.</p>
+    </div>
+
+    <div class="featured reveal">
+      <img src="assets/v2/img/money-bank-3d.jpg" alt="Money Bank 3D">
+      <div>
+        <div class="tag">iOS &middot; Android &middot; 2021</div>
+        <h3>Money Bank 3D</h3>
+        <p data-i="mb_p">A bank-teller simulation game, built in Unity with a team of two 3D artists.</p>
+        <div class="big">10M+</div>
+        <p data-i="mb_dl">downloads on Google Play</p>
+        <div class="cta">
+          <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.tp.moneybank" target="_blank" rel="noopener" data-i="mb_link">See it on Google Play</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="games reveal">
+      <div class="game"><img src="assets/images/melodyThesc.jpg" alt=""><b>Melody The Scratcher</b><span data-i="d_oct22">Oct 2022</span></div>
+      <div class="game"><img src="assets/images/img-06.jpg" alt=""><b>Scratcher Melody DJ</b><span data-i="d_oct22">Oct 2022</span></div>
+      <div class="game"><img src="assets/images/img-04.jpg" alt=""><b>Nico The Scary Ghost</b><span data-i="d_aug22">Aug 2022</span></div>
+      <div class="game"><img src="assets/images/img-05.jpg" alt=""><b>Strange Nights At Grek's Hotel</b><span data-i="d_aug22">Aug 2022</span></div>
+      <div class="game"><img src="assets/images/img-08.jpg" alt=""><b>Brookhaven Survivor</b><span data-i="d_jun22">Jun 2022</span></div>
+      <div class="game"><img src="assets/images/img-02.jpg" alt=""><b>Run To Adopt Me</b><span data-i="d_feb22">Feb 2022</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div data-i="exp_eyebrow" class="eyebrow">Background</div>
+        <h2 data-i="exp_title">Experience &amp; skills</h2>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="timeline reveal">
+        <div class="job">
+          <div data-i="j1_when" class="when">Mar 2024 &ndash; Present</div>
+          <h4 data-i="j1_title">IT Systems Manager &amp; Back-end Developer</h4>
+          <div data-i="j1_where" class="where">CHARI SERVICES &middot; Tangier &middot; Payment institution</div>
+          <p data-i="j1_p">IT systems for a Banking-as-a-Service platform: architecture, security, role-based access control,
+            CI/CD on AWS and integrations with banks and financial partners.</p>
+        </div>
+        <div class="job">
+          <div data-i="j2_when" class="when">Nov 2025 &ndash; Oct 2026</div>
+          <h4 data-i="j2_title">Software Engineer (freelance)</h4>
+          <div data-i="j2_where" class="where">AZAP &middot; Paris, remote</div>
+          <p data-i="j2_p">Migrated a desktop application to a web architecture.</p>
+        </div>
+        <div class="job">
+          <div data-i="j3_when" class="when">Sep 2023 &ndash; Mar 2024</div>
+          <h4 data-i="j3_title">Unity Developer</h4>
+          <div class="where">APPILAB &middot; Rabat</div>
+        </div>
+        <div class="job">
+          <div data-i="j4_when" class="when">Mar 2023 &ndash; Aug 2023</div>
+          <h4 data-i="j4_title">Developer</h4>
+          <div class="where">Capgemini Engineering (Altran Morocco) &middot; Casablanca</div>
+          <p data-i="j4_p">Worked on a VR car showroom with a real-time configurator for Meta Quest.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="box">
+          <h4 data-i="box1">VR / AR &amp; 3D</h4>
+          <div class="chips"><span class="chip">Unity</span><span class="chip">Unreal Engine</span><span class="chip">C#</span><span class="chip">Meta Quest</span><span data-i="chip_vrsim" class="chip">VR training simulation</span><span class="chip" data-i="chip_hands">Hand interactions</span><span class="chip">Blender</span></div>
+        </div>
+        <div class="box">
+          <h4 data-i="box2">Delivery &amp; platforms</h4>
+          <div class="chips"><span class="chip">Agile / Scrum</span><span data-i="chip_releases" class="chip">Meta Quest, Google Play &amp; App Store releases</span><span class="chip">Git</span><span class="chip">CI/CD</span><span class="chip">AWS</span><span class="chip">Azure DevOps</span><span class="chip">REST APIs</span><span data-i="chip_rbac" class="chip">Role-based access control</span></div>
+        </div>
+        <div class="box">
+          <h4 data-i="edu_title">Education</h4>
+          <div class="edu">
+            <div data-i="edu1">Master's in Computer and Mobile Systems<span>FST Tangier &middot; 2023, with honours</span></div>
+            <div data-i="edu2">Bachelor's in Computer Engineering<span>FST Tangier &middot; 2021 &middot; final project: serious game for children with autism</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt contact" id="contact">
+  <div class="wrap">
+    <div data-i="contact_eyebrow" class="eyebrow">Contact</div>
+    <h2 data-i="contact_title">Let's build your next VR or AR experience</h2>
+    <p data-i="contact_p">I answer in English, French, Spanish or Arabic.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="mailto:abdennour.hassoune@outlook.com">abdennour.hassoune@outlook.com</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/abdennour-hassoune-14996a208" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/AbdennourHsn" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Abdennour Hassoune</span>
+    <span><a href="#top" data-i="top">Back to top</a></span>
   </div>
 </footer>
 
 <script>
-  const the_animation = document.querySelectorAll('.animation')
+  // border under the nav once the page scrolls
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('scroll-animation')
-        }
-            else {
-                entry.target.classList.remove('scroll-animation')
-            }
-        
-    })
-},
-   { threshold: 0.2
-   });
-//
-  for (let i = 0; i < the_animation.length; i++) {
-   const elements = the_animation[i];
+  // only one video plays at a time
+  const vids = [...document.querySelectorAll('video')];
+  vids.forEach(v => v.addEventListener('play', () => vids.forEach(o => { if (o !== v) o.pause(); })));
 
-    observer.observe(elements);
-  } 
+  // fade sections in as they scroll into view
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .12 }) : null;
+  document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+
+  // translations: English is the page's own text; French and Spanish replace it
+  const T = {
+    fr: {
+      _title: "Abdennour Hassoune | Développeur Unity VR/AR",
+      nav_vr: "Projets VR", nav_games: "Jeux mobiles", nav_exp: "Expérience", nav_contact: "Contact",
+      hero_eyebrow: "Développeur Unity &middot; VR / AR",
+      hero_lead: "Artiste avant d'être développeur. Je crée des <strong>simulateurs de formation en VR</strong> et des <strong>expériences 3D interactives</strong> pour Meta Quest, iOS et Android.",
+      cta_watch: "Voir les projets VR", cta_cv: "Télécharger le CV",
+      stat1: "téléchargements sur Google Play, Money Bank 3D", stat2: "Applications VR de formation et de showroom", stat3: "et l'arabe, langue maternelle",
+      badge: "Basé à <b>Tanger, Maroc</b> &middot; en télétravail",
+      vr_eyebrow: "Projets phares", vr_title: "Projets VR",
+      vr_intro: "Chaque projet est passé du cahier des charges à une version fonctionnelle sur le casque. Les trois vidéos durent moins d'une minute chacune.",
+      crane_tag: "Formation industrielle &middot; Meta Quest", crane_title: "Simulateur VR de portique à conteneurs",
+      crane_p: "Un simulateur de formation pour les opérateurs de portiques à conteneurs, réalisé en collaboration avec Tanger Med.",
+      crane_1: "Casque VR associé à de vrais joysticks de grue, comme dans la vraie cabine",
+      crane_2: "Grue, navire et terminal portuaire à l'échelle réelle",
+      crane_3: "Lever, aligner et charger des conteneurs, avec un retour en temps réel à chaque manœuvre",
+      chip_joy: "Joysticks physiques",
+      safe_tag: "Formation sécurité &middot; Meta Quest", safe_title: "Formation VR à la sécurité industrielle",
+      safe_p: "Scénarios d'intervention incendie et d'équipements de protection individuelle (EPI) dans un entrepôt industriel réaliste.",
+      safe_1: "Trouver la source d'un incendie et l'éteindre, avec un retour en direct",
+      safe_2: "Comprendre ce que protège chaque équipement, avec des interactions naturelles à la main",
+      safe_3: "Équiper l'opérateur avant le début du travail, avec un retour immédiat à la fin",
+      chip_hands: "Interactions à la main",
+      car_tag: "Automobile &middot; Capgemini Engineering", car_title: "Showroom automobile VR et configurateur",
+      car_p: "Un showroom photoréaliste où les clients découvrent les voitures en VR et les configurent en temps réel.",
+      car_1: "Se déplacer librement, ouvrir les portes et inspecter l'intérieur",
+      car_2: "Changer la couleur de la carrosserie et les jantes à la volée",
+      car_3: "Prendre le volant pour rouler dans une ville complète",
+      poly_tag: "Game jam &middot; Oculus Quest 2",
+      poly_p: "Un jeu VR créé pour la Global Game Jam 2021 sur le thème du patrimoine culturel : voyager dans le temps et résoudre des énigmes pour redécouvrir des villes et des traditions oubliées.",
+      games_eyebrow: "Mobile", games_title: "Jeux mobiles sur lesquels j'ai travaillé",
+      games_p: "Jeux casual et hyper-casual développés avec Unity pour iOS et Android.",
+      mb_p: "Un jeu de simulation de guichetier de banque, développé avec Unity avec une équipe de deux artistes 3D.",
+      mb_dl: "téléchargements sur Google Play", mb_link: "Voir sur Google Play",
+      d_oct22: "oct. 2022", d_aug22: "août 2022", d_jun22: "juin 2022", d_feb22: "févr. 2022",
+      exp_eyebrow: "Parcours", exp_title: "Expérience et compétences",
+      j1_when: "mars 2024 &ndash; aujourd'hui", j1_title: "Responsable des systèmes informatiques et développeur back-end",
+      j1_where: "CHARI SERVICES &middot; Tanger &middot; Établissement de paiement",
+      j1_p: "Systèmes informatiques d'une plateforme Banking-as-a-Service : architecture, sécurité, contrôle d'accès par rôles, CI/CD sur AWS et intégrations avec les banques et partenaires financiers.",
+      j2_when: "nov. 2025 &ndash; oct. 2026", j2_title: "Ingénieur logiciel (freelance)", j2_where: "AZAP &middot; Paris, à distance",
+      j2_p: "Migration d'une application de bureau vers une architecture web.",
+      j3_when: "sept. 2023 &ndash; mars 2024", j3_title: "Développeur Unity",
+      j4_when: "mars 2023 &ndash; août 2023", j4_title: "Développeur",
+      j4_p: "Travail sur un showroom automobile VR avec configurateur en temps réel pour Meta Quest.",
+      box1: "VR / AR et 3D", box2: "Livraison et plateformes",
+      chip_vrsim: "Simulation de formation VR", chip_releases: "Publication sur Meta Quest, Google Play et App Store", chip_rbac: "Contrôle d'accès par rôles",
+      edu_title: "Formation",
+      edu1: "Master en systèmes informatiques et mobiles<span>FST Tanger &middot; 2023, mention Bien</span>",
+      edu2: "Licence en génie informatique<span>FST Tanger &middot; 2021 &middot; projet de fin d'études : jeu sérieux pour enfants autistes</span>",
+      contact_eyebrow: "Contact", contact_title: "Créons ensemble votre prochaine expérience VR ou AR",
+      contact_p: "Je réponds en anglais, français, espagnol ou arabe.", top: "Haut de page"
+    },
+    es: {
+      _title: "Abdennour Hassoune | Desarrollador Unity VR/AR",
+      nav_vr: "Proyectos VR", nav_games: "Juegos móviles", nav_exp: "Experiencia", nav_contact: "Contacto",
+      hero_eyebrow: "Desarrollador Unity &middot; VR / AR",
+      hero_lead: "Primero artista, luego desarrollador. Creo <strong>simuladores de formación en VR</strong> y <strong>experiencias 3D interactivas</strong> para Meta Quest, iOS y Android.",
+      cta_watch: "Ver los proyectos VR", cta_cv: "Descargar el CV",
+      stat1: "descargas en Google Play, Money Bank 3D", stat2: "Apps VR de formación y showroom", stat3: "y árabe, lengua materna",
+      badge: "Desde <b>Tánger, Marruecos</b> &middot; en remoto",
+      vr_eyebrow: "Proyectos destacados", vr_title: "Proyectos VR",
+      vr_intro: "Cada proyecto pasó de los requisitos a una versión funcional en el visor. Los tres vídeos duran menos de un minuto cada uno.",
+      crane_tag: "Formación industrial &middot; Meta Quest", crane_title: "Simulador VR de grúa portacontenedores",
+      crane_p: "Un simulador de formación para operadores de grúas portacontenedores, desarrollado en colaboración con Tanger Med.",
+      crane_1: "Visor VR combinado con joysticks de grúa reales, como en la cabina real",
+      crane_2: "Grúa, buque y terminal portuaria a escala real",
+      crane_3: "Levantar, alinear y cargar contenedores, con feedback en tiempo real en cada maniobra",
+      chip_joy: "Joysticks físicos",
+      safe_tag: "Formación en seguridad &middot; Meta Quest", safe_title: "Formación VR en seguridad industrial",
+      safe_p: "Escenarios de respuesta a incendios y de equipos de protección individual (EPI) en un almacén industrial realista.",
+      safe_1: "Encontrar el origen de un incendio y apagarlo, con feedback en directo",
+      safe_2: "Aprender qué protege cada equipo, con interacciones naturales con las manos",
+      safe_3: "Equipar al trabajador antes de empezar, con feedback inmediato al terminar",
+      chip_hands: "Interacción con las manos",
+      car_tag: "Automoción &middot; Capgemini Engineering", car_title: "Showroom de coches VR y configurador",
+      car_p: "Un showroom fotorrealista donde los clientes exploran coches en VR y los configuran en tiempo real.",
+      car_1: "Moverse libremente, abrir las puertas e inspeccionar el interior",
+      car_2: "Cambiar el color de la pintura y las llantas al instante",
+      car_3: "Ponerse al volante y conducir por una ciudad completa",
+      poly_tag: "Game jam &middot; Oculus Quest 2",
+      poly_p: "Un juego VR creado para la Global Game Jam 2021 sobre el patrimonio cultural: viajar en el tiempo y resolver puzles para redescubrir ciudades y tradiciones olvidadas.",
+      games_eyebrow: "Móvil", games_title: "Juegos móviles en los que he trabajado",
+      games_p: "Juegos casual e hipercasual desarrollados con Unity para iOS y Android.",
+      mb_p: "Un juego de simulación de cajero de banco, desarrollado con Unity junto a un equipo de dos artistas 3D.",
+      mb_dl: "descargas en Google Play", mb_link: "Ver en Google Play",
+      d_oct22: "oct 2022", d_aug22: "ago 2022", d_jun22: "jun 2022", d_feb22: "feb 2022",
+      exp_eyebrow: "Trayectoria", exp_title: "Experiencia y competencias",
+      j1_when: "mar 2024 &ndash; actualidad", j1_title: "Responsable de sistemas informáticos y desarrollador back-end",
+      j1_where: "CHARI SERVICES &middot; Tánger &middot; Entidad de pago",
+      j1_p: "Sistemas informáticos de una plataforma Banking-as-a-Service: arquitectura, seguridad, control de acceso por roles, CI/CD en AWS e integraciones con bancos y socios financieros.",
+      j2_when: "nov 2025 &ndash; oct 2026", j2_title: "Ingeniero de software (freelance)", j2_where: "AZAP &middot; París, en remoto",
+      j2_p: "Migración de una aplicación de escritorio a una arquitectura web.",
+      j3_when: "sep 2023 &ndash; mar 2024", j3_title: "Desarrollador Unity",
+      j4_when: "mar 2023 &ndash; ago 2023", j4_title: "Desarrollador",
+      j4_p: "Trabajo en un showroom de coches VR con configurador en tiempo real para Meta Quest.",
+      box1: "VR / AR y 3D", box2: "Entrega y plataformas",
+      chip_vrsim: "Simulación de formación VR", chip_releases: "Publicación en Meta Quest, Google Play y App Store", chip_rbac: "Control de acceso por roles",
+      edu_title: "Formación",
+      edu1: "Máster en Sistemas Informáticos y Móviles<span>FST Tánger &middot; 2023, con mención</span>",
+      edu2: "Grado en Ingeniería Informática<span>FST Tánger &middot; 2021 &middot; proyecto final: juego serio para niños con autismo</span>",
+      contact_eyebrow: "Contacto", contact_title: "Creemos juntos tu próxima experiencia VR o AR",
+      contact_p: "Respondo en inglés, francés, español o árabe.", top: "Volver arriba"
+    }
+  };
+  const els = [...document.querySelectorAll('[data-i]')];
+  const EN = Object.fromEntries(els.map(e => [e.dataset.i, e.innerHTML]));
+  EN._title = document.title;
+  const btns = [...document.querySelectorAll('[data-lang]')];
+  function setLang(l) {
+    const d = l === 'en' ? EN : { ...EN, ...T[l] };
+    els.forEach(e => { e.innerHTML = d[e.dataset.i]; });
+    document.title = d._title;
+    document.documentElement.lang = l;
+    btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  }
+  btns.forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  let saved = 'en';
+  try { saved = localStorage.getItem('lang') || 'en'; } catch (e) {}
+  if (T[saved]) setLang(saved);
 </script>
-
-<script type="text/javascript" src="./main.bc58148c.js"></script></body>
-
+</body>
 </html>
